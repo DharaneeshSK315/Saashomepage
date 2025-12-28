@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <title>SaaSify - Full Interactive Experience</title>
+    <style>
+        body { background-color: #020617; }
+        
+        .bg-grid {
+            background-image: radial-gradient(circle at 2px 2px, rgba(34, 211, 238, 0.05) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #22d3ee, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Logic States */
+        .state-radio { display: none; }
+
+        /* PRICING CARD LOGIC */
+        .pricing-card {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(30, 41, 59, 0.5);
+            background: rgba(15, 23, 42, 0.6);
+            transform: scale(0.95);
+            opacity: 0.5;
+        }
+
+        /* Active "Pro" Swap Effect */
+        #plan-starter:checked ~ main #card-starter,
+        #plan-pro:checked ~ main #card-pro,
+        #plan-enterprise:checked ~ main #card-enterprise {
+            border: 2px solid #22d3ee;
+            transform: scale(1.05);
+            box-shadow: 0 0 50px rgba(34, 211, 238, 0.2);
+            background: rgba(15, 23, 42, 0.95);
+            opacity: 1;
+            z-index: 10;
+        }
+
+        /* Badge Animation */
+        .popular-badge {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        #plan-starter:checked ~ main #card-starter .popular-badge,
+        #plan-pro:checked ~ main #card-pro .popular-badge,
+        #plan-enterprise:checked ~ main #card-enterprise .popular-badge {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-grid text-gray-300 font-sans min-h-screen">
+
+    <input type="radio" name="pricing" id="plan-starter" class="state-radio">
+    <input type="radio" name="pricing" id="plan-pro" class="state-radio" checked>
+    <input type="radio" name="pricing" id="plan-enterprise" class="state-radio" onclick="confetti()">
+
+    <nav class="flex items-center justify-between px-8 py-6 max-w-7xl mx-auto relative z-50">
+        <div class="flex items-center gap-2">
+            <div class="bg-cyan-400 text-black font-bold w-8 h-8 flex items-center justify-center rounded-lg">S</div>
+            <span class="text-white text-xl font-bold tracking-tight">SaaSify</span>
+        </div>
+        <div class="hidden md:flex gap-8 text-sm font-medium">
+            <a href="#features" class="hover:text-white transition">Features</a>
+            <a href="#pricing" class="hover:text-white transition">Pricing</a>
+            <a href="#" class="hover:text-white transition">Docs</a>
+        </div>
+        <div class="flex items-center gap-4">
+            <button class="bg-cyan-400 text-black px-4 py-2 rounded-lg text-sm font-bold hover:bg-cyan-300 transition shadow-[0_0_15px_rgba(34,211,238,0.3)]">Get Started</button>
+        </div>
+    </nav>
+
+    <main>
+        <section class="pt-20 pb-20 px-4 text-center">
+
+            <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6 leading-tight">
+                Build products <br> <span class="text-gradient">10x faster</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-slate-400 text-lg mb-10">
+                The all-in-one platform that helps teams ship products faster. Automate workflows, collaborate seamlessly, and scale effortlessly.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button class="bg-cyan-400 text-black px-8 py-4 rounded-xl font-bold flex items-center justify-center gap-2 hover:scale-105 transition duration-300">
+                    Start Free Trial <span>→</span>
+                </button>
+                <button class="bg-slate-900 border border-slate-800 px-8 py-4 rounded-xl font-bold text-white hover:bg-slate-800 transition">
+                    Watch Demo
+                </button>
+            </div>
+        </section>
+        <section id="features" class="max-w-7xl mx-auto px-6 py-24">
+            <div class="text-center mb-16">
+                <span class="text-cyan-400 text-xs font-black uppercase tracking-widest border border-cyan-400/20 px-3 py-1 rounded-md">Features</span>
+                <h2 class="text-4xl font-bold text-white mt-4">Everything you need to <span class="text-gradient">scale</span></h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="group p-8 rounded-2xl border border-slate-800 bg-slate-900/40 hover:border-cyan-400/50 transition-all duration-300">
+                    <div class="w-10 h-10 bg-slate-800 rounded-lg flex items-center justify-center mb-6 text-cyan-400 group-hover:bg-cyan-400 group-hover:text-black transition-colors">⚡</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Lightning Fast</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">Deploy in seconds, not hours. Our infrastructure scales automatically to meet demands.</p>
+                </div>
+
+                <div class="group p-8 rounded-2xl border border-cyan-400/30 bg-slate-900/40 hover:border-cyan-400 transition-all duration-300">
+                    <div class="w-10 h-10 bg-cyan-400 text-black rounded-lg flex items-center justify-center mb-6">📊</div>
+                    <h3 class="text-xl font-bold text-cyan-400 mb-3">Advanced Analytics</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">Real-time insights and custom dashboards. Make data-driven decisions with confidence.</p>
+                </div>
+
+                <div class="group p-8 rounded-2xl border border-slate-800 bg-slate-900/40 hover:border-cyan-400/50 transition-all duration-300">
+                    <div class="w-10 h-10 bg-slate-800 rounded-lg flex items-center justify-center mb-6 text-cyan-400 group-hover:bg-cyan-400 group-hover:text-black transition-colors">🛡️</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Enterprise Security</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">Bank-grade encryption and compliance. SOC 2 Type II certified with 99.99% uptime.</p>
+                </div>
+
+            </div>
+
+        </section>
+        <section id="pricing" class="max-w-6xl mx-auto px-6 py-24">
+            <div class="text-center mb-16">
+                <span class="text-cyan-400 text-xs font-bold uppercase tracking-widest border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 rounded-full">Pricing</span>
+                <h2 class="text-4xl font-bold text-white mt-6">Simple, transparent <span class="text-gradient">pricing</span></h2>
+                <p class="text-slate-500 mt-4">Click any plan to see it in action.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 items-center">
+                <label for="plan-starter" id="card-starter" class="pricing-card relative p-10 rounded-[2.5rem] cursor-pointer">
+                    <div class="popular-badge absolute -top-3 left-1/2 -translate-x-1/2 bg-cyan-400 text-slate-950 text-[10px] font-black px-3 py-1 rounded-full uppercase">Basic</div>
+                    <h3 class="text-2xl font-bold">Starter</h3>
+                    <div class="my-8 text-4xl font-bold text-white">$29<span class="text-lg text-slate-500 font-normal">/mo</span></div>
+                    <ul class="space-y-4 mb-8 text-sm text-slate-400">
+                        <li>✓ Up to 5 members</li>
+                        <li>✓ 10GB storage</li>
+                    </ul>
+                    <div class="w-full py-3 rounded-xl bg-slate-800 text-center font-bold text-white">Choose Starter</div>
+                </label>
+
+                <label for="plan-pro" id="card-pro" class="pricing-card relative p-10 rounded-[2.5rem] cursor-pointer">
+                    <div class="popular-badge absolute -top-3 left-1/2 -translate-x-1/2 bg-cyan-400 text-slate-950 text-[10px] font-black px-3 py-1 rounded-full uppercase">Most Popular</div>
+                    <h3 class="text-2xl font-bold text-white">Pro</h3>
+                    <div class="my-8 text-4xl font-bold text-white">$79<span class="text-lg text-slate-500 font-normal">/mo</span></div>
+                    <ul class="space-y-4 mb-8 text-sm text-slate-400">
+                        <li>✓ Unlimited members</li>
+                        <li>✓ 100GB storage</li>
+                        <li>✓ Priority Support</li>
+                    </ul>
+                    <div class="w-full py-3 rounded-xl bg-cyan-400 text-black text-center font-bold">Choose Pro</div>
+                </label>
+
+                <label for="plan-enterprise" id="card-enterprise" class="pricing-card relative p-10 rounded-[2.5rem] cursor-pointer">
+                    <div class="popular-badge absolute -top-3 left-1/2 -translate-x-1/2 bg-cyan-400 text-slate-950 text-[10px] font-black px-3 py-1 rounded-full uppercase">Enterprise</div>
+                    <h3 class="text-2xl font-bold">Enterprise</h3>
+                    <div class="my-8 text-4xl font-bold text-white">Custom</div>
+                    <ul class="space-y-4 mb-8 text-sm text-slate-400">
+                        <li>✓ SLA Guarantee</li>
+                        <li>✓ Custom contracts</li>
+                    </ul>
+                    <div class="w-full py-3 rounded-xl bg-slate-800 text-center font-bold text-white">Contact Sales</div>
+                </label>
+            </div>
+        </section>
+
+        <section class="max-w-5xl mx-auto px-6 py-24">
+            <div class="p-12 rounded-[2.5rem] border border-slate-800 bg-gradient-to-br from-slate-900 to-[#030712] text-center border-t-cyan-500/50 shadow-2xl">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">Ready to <span class="text-gradient">transform</span> <br>your workflow?</h2>
+                <p class="text-slate-400 mb-10 text-lg">Join thousands of teams building better products, faster.</p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <button class="bg-cyan-400 text-black px-8 py-4 rounded-xl font-bold hover:scale-105 transition-transform duration-300 shadow-lg shadow-cyan-500/20">Start Free Trial ➔</button>
+                    <button class="bg-slate-800 text-white px-8 py-4 rounded-xl font-bold hover:bg-slate-700 transition">Talk to Sales</button>
+                </div>
+                
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-slate-900 py-20 bg-[#020617]">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-5 gap-12">
+            <div class="col-span-2">
+                <div class="flex items-center gap-2 mb-6 text-white font-bold text-xl">
+                    <div class="bg-cyan-400 text-black w-6 h-6 rounded flex items-center justify-center text-xs">S</div>
+                    SaaSify
+                </div>
+                <p class="text-sm text-slate-500 max-w-xs mb-6 leading-relaxed">Build products faster with the all-in-one platform designed for modern teams.</p>
+               
+            </div>
+            <div>
+                <h5 class="text-white font-bold mb-6">Product</h5>
+                <ul class="text-sm space-y-4 text-slate-500">
+                    <li><a href="#" class="hover:text-white transition">Features</a></li>
+                    <li><a href="#" class="hover:text-white transition">Pricing</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="text-white font-bold mb-6">Company</h5>
+                <ul class="text-sm space-y-4 text-slate-500">
+                    <li><a href="#" class="hover:text-white transition">About</a></li>
+                    <li><a href="#" class="hover:text-white transition">Careers</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="text-white font-bold mb-6">Legal</h5>
+                <ul class="text-sm space-y-4 text-slate-500">
+                    <li><a href="#" class="hover:text-white transition">Privacy</a></li>
+                    <li><a href="#" class="hover:text-white transition">Terms</a></li>
+                </ul>
+            </div>
+        </div>
+        
+    </footer>
+
+</body>
+</html>
